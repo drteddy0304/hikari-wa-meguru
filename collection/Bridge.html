@@ -2,13 +2,15 @@
 <p>ひかりは巡る・素材受付</p><p id="status">サイトからの接続を待っています。</p>
 <script>
 const nonce=<?!= JSON.stringify(nonce) ?>;
-const origin='https://drteddy0304.github.io';
-function send(type,data){window.top.postMessage({channel:'hikari-materials-v1',nonce,type,...data},origin);}
+const allowedOrigins=['https://drteddy0304.github.io','https://hikari-wa-meguru.pages.dev'];
+function send(origin,type,data){window.top.postMessage({channel:'hikari-materials-v1',nonce,type,...data},origin);}
 window.addEventListener('message',e=>{
-  if(e.origin!==origin||e.source!==window.top||e.data?.nonce!==nonce||e.data?.channel!=='hikari-materials-v1')return;
-  if(e.data.type==='config')google.script.run.withSuccessHandler(config=>send('config',{config})).withFailureHandler(()=>send('error',{message:'受付情報を取得できませんでした。'})).publicConfig();
-  if(e.data.type==='submit')google.script.run.withSuccessHandler(receipt=>send('receipt',{receipt})).withFailureHandler(error=>send('error',{message:error.message||'保存できませんでした。'})).submitPublic(e.data.payload);
-  if(e.data.type==='owner-test')google.script.run.withSuccessHandler(receipt=>send('receipt',{receipt})).withFailureHandler(error=>send('error',{message:error.message||'保存できませんでした。'})).testDropboxSave(e.data.payload);
+  if(!nonce||!allowedOrigins.includes(e.origin)||e.source!==window.top||e.data?.nonce!==nonce||e.data?.channel!=='hikari-materials-v1')return;
+  const reply=(type,data)=>send(e.origin,type,data);
+  if(e.data.type==='config')google.script.run.withSuccessHandler(config=>reply('config',{config})).withFailureHandler(()=>reply('error',{message:'受付情報を取得できませんでした。'})).publicConfig();
+  if(e.data.type==='submit')google.script.run.withSuccessHandler(receipt=>reply('receipt',{receipt})).withFailureHandler(error=>reply('error',{message:error.message||'保存できませんでした。'})).submitPublic(e.data.payload);
+  if(e.data.type==='owner-test')google.script.run.withSuccessHandler(receipt=>reply('receipt',{receipt})).withFailureHandler(error=>reply('error',{message:error.message||'保存できませんでした。'})).testDropboxSave(e.data.payload);
 });
-if(nonce)send('ready',{});
+// Probe only the two trusted parent origins; only the matching parent receives ready.
+if(nonce)for(const origin of allowedOrigins)send(origin,'ready',{});
 </script></body></html>
