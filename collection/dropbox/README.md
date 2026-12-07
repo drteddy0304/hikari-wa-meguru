@@ -41,4 +41,4 @@ iPhone Safari／LINE内ブラウザ・Android実機は未検証。デスクト�
 
 2026-10-30：フォルダ名を投稿1、投稿2の連番に変更。内部の受付番号との対応とカウンターはScript Propertiesに保存し、受付ロック内で採番する。再送は同じ番号を再利用する。試験用と通常投稿は別々の連番。失敗した受付は番号が欠番になることがある。
 
-2026-12-08：既存Apps Scriptデプロイをバージョン11に更新。公開中v10のBridgeで旧GitHubオリジン固定を確認。Bridgeのみ新旧2オリジンを明示許可し、readyは各許可先へ、config/receipt/errorは検証済みリクエスト元へ返信。source/nonce/channelチェックを維持。37テスト成功。Chromeの複数Googleアカウント状態では受付がGoogleの /macros/u/1/ エラーページへ転送されるため、実ブラウザの保存検証は継続中。
+2026-12-08：既存Apps Scriptデプロイをバージョン11に更新。公開中v10のBridgeで旧GitHubオリジン固定を確認。Bridgeのみ新旧2オリジンを明示許可し、readyは各許可先へ、config/receipt/errorは検証済みリクエスト元へ返信。source/nonce/channelチェックを維持。37テスト成功。Chromeの複数Googleアカウント状態では受付がGoogleの /macros/u/1/ エラーページへ転送されるため、Chrome内の同時ログイン環境ではこの別問題が残る。一方、既存のアプリ内ブラウザでは新旧両URLの受付確認が完了し、接続エラーが出ないことを確認。新URLの既存 storage-check 経路から人工画像1件を送信し、受付番号 f6982fff-8d1c-4869-947d-efb2c5f1a79a が返却された。写真・調整済み光素材・確認画像・制作データのアップロード成功と、同一ID再送時のDropbox保存完了記録のcontent_hash一致（duplicate=true）を確認。保存経路は既存の「動作確認用（制作には使いません）」配下。Dropbox Web UIはログイン期限切れのため目視確認せず、既存バックエンドのDropbox API応答・ハッシュ検証による実保存確認。参加者データ、認証、受付URL、見た目、チケットURLは変更なし。
